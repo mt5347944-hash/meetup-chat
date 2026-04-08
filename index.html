@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>MeetUp - WhatsApp Chat</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app-container">
+        <div id="login-screen" class="screen">
+            <div class="login-box">
+                <div class="logo">💬</div>
+                <h2 id="auth-title">MeetUp Login</h2>
+                <input type="email" id="email-input" placeholder="Email (e.g. test@me.com)">
+                <input type="password" id="password-input" placeholder="Password (Min 6 chars)">
+                <div class="auth-buttons">
+                    <button id="login-btn">Login</button>
+                    <button id="signup-btn">Sign Up</button>
+                </div>
+                <p id="auth-error"></p>
+            </div>
+        </div>
+
+        <div id="chat-list-screen" class="screen hidden">
+            <header class="main-header">
+                <h2>MeetUp</h2>
+                <div class="header-icons">
+                    <button id="logout-btn" class="logout-btn" type="button">Logout</button>
+                </div>
+            </header>
+            <div class="chat-list" id="contacts-container"></div>
+        </div>
+
+        <div id="chat-room-screen" class="screen hidden">
+            <header class="chat-header">
+                <button id="back-btn" aria-label="Back">←</button>
+                <div class="profile-pic" id="chat-avatar">👤</div>
+                <div class="chat-info">
+                    <h2 id="chat-user-name">Contact</h2>
+                    <p>Online</p>
+                </div>
+                <div class="chat-actions">
+                    <button id="clear-all-btn" class="clear-btn chat-clear-btn" type="button" title="Clear this chat">Clear</button>
+                    <button id="voice-call-btn" aria-label="Voice call">📞</button>
+                    <button id="video-call-btn" aria-label="Video call">📹</button>
+                </div>
+            </header>
+            <main id="chat-box"></main>
+            <footer class="chat-input-area">
+                <input type="text" id="message-input" placeholder="Message type karein...">
+                <button id="send-btn">➤</button>
+            </footer>
+        </div>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-database-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
